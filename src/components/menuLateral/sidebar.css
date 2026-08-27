@@ -1,0 +1,90 @@
+.sidebar-container {
+  width: 260px;
+  background-color: #1e293b; /* Un gris oscuro/azul moderno */
+  /* background-color: #31a59d; */
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  box-sizing: border-box;
+  min-height: 90vh;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar-logo h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: white;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+
+.user-badge {
+  display: inline-block;
+  background-color: #3b82f6;
+  color: white;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-top: 5px;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 30px;
+  flex: 1; /* Empuja el footer hacia abajo */
+}
+
+.menu-item {
+  color: #cbd5e1;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.menu-item:hover {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+.sidebar-footer {
+  border-top: 1px solid #334155;
+  padding-top: 15px;
+}
+
+.user-name {
+  margin: 0;
+  font-weight: bold;
+}
+
+.user-email {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 15px;
+}
+
+.btn-logout-sidebar {
+  width: 100%;
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-logout-sidebar:hover {
+  background-color: #dc2626;
+}

@@ -1,0 +1,236 @@
+.espacioParaPerfil {
+  width: 100%;
+  min-height: 785px;
+  padding-bottom: 25px;
+  margin: auto;
+  background-color: rgb(234, 252, 252);
+  display: flex;
+  flex-direction: column;
+}
+
+.divCentradoWithInfoPerfil {
+  width: 95%;
+  min-height: 500px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 50% 50%;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  background-color: darkcyan;
+}
+
+/* .DatosUsuario {
+  grid-row: span 2;
+  grid-column: span 1;
+  background-color: cornflowerblue;
+  color: white;
+  box-sizing: border-box;
+  padding: 12px;
+} */
+
+.perfil-card {
+  width: 100%;
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 32px 28px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+
+  /* Sombra pronunciada para destacar sobre el fondo */
+  box-shadow:
+    0 12px 30px -5px rgba(0, 0, 0, 0.12),
+    0 8px 15px -6px rgba(0, 0, 0, 0.08);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.perfil-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 18px 35px -8px rgba(0, 0, 0, 0.16),
+    0 10px 18px -5px rgba(0, 0, 0, 0.1);
+}
+
+.perfil-card h2 {
+  margin-top: 0;
+  margin-bottom: 24px;
+  text-align: center;
+  font-size: 1.5rem;
+  color: #111827;
+  font-weight: 700;
+}
+
+/* Estructura del formulario */
+.perfil-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Mensajes de error del formulario */
+.error {
+  color: #ef4444;
+  font-size: 0.8rem;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+/* Acciones y botones */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn-guardar,
+.btn-cancelar {
+  flex: 1;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btn-guardar {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-guardar:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.btn-guardar:disabled {
+  background-color: #93c5fd;
+  cursor: not-allowed;
+}
+
+.btn-cancelar {
+  background-color: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #e5e7eb;
+}
+
+.btn-cancelar:hover {
+  background-color: #e5e7eb;
+  color: #1f2937;
+}
+
+.btn-editar {
+  width: 40%;
+  height: 35px;
+  border: none;
+  border-radius: 8px;
+  background-color: #1dd8a3;
+  margin-right: 15px;
+  font-weight: 600;
+}
+
+.btn-editar:hover {
+  background-color: #1be0a8;
+}
+
+/* <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<SEGMENTO PASSWORD EDIT >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> */
+
+.diaologPassword {
+  width: 35%;
+  min-height: 630px;
+  background-color: #d1d5db;
+  /* display: flex;
+  flex-direction: column; */
+  color: #1f2937;
+  border-radius: 7px;
+  z-index: 20;
+  margin: auto;
+  box-shadow:
+    0 12px 30px -5px rgba(0, 0, 0, 0.12),
+    0 8px 15px -6px rgba(0, 0, 0, 0.08);
+}
+
+.perfil-card-password {
+  width: 90%;
+  min-height: 470px;
+  margin: auto;
+  padding: 32px 28px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.perfil-form-password {
+  width: 80%;
+  height: 350px;
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+.tituloAndButtonPassword {
+  width: 98%;
+
+  position: relative;
+}
+
+.tituloAndButtonPassword h2 {
+  margin: 0;
+  margin-top: 15px;
+  margin-bottom: 20px;
+}
+
+.btnCloseDialogPassword {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 7px;
+  position: absolute;
+  background-color: #980000;
+  color: white;
+  top: -20px;
+  right: -18px;
+}
+
+.btnCloseDialogPassword:hover {
+  background-color: #a70b0b;
+}

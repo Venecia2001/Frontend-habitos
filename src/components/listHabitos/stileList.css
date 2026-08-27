@@ -1,0 +1,308 @@
+.listHabitosMuestra {
+  width: 100%;
+  min-height: 70vh;
+  background-color: cornflowerblue;
+  color: rgb(255, 255, 255);
+  display: flex;
+  justify-content: center;
+  /* flex-direction: column; */
+}
+
+.divListHabitosMuestra {
+  width: 70%;
+  background-color: rgb(77 137 244);
+}
+
+.itenHabitosRegistrados {
+  width: 80%;
+  min-height: 130px;
+  background-color: aliceblue;
+  color: grey;
+  border-radius: 7px;
+  margin: auto;
+  display: flex;
+  margin-bottom: 25px;
+}
+
+.informacionHabitoReg {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+}
+
+.TituloHabito h2 {
+  color: rgb(49, 49, 49);
+  margin-bottom: 15px;
+}
+
+.Descripcion p {
+  margin: auto;
+  margin-bottom: 15px;
+}
+
+.lugar-dias {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.checkHab {
+  width: 20%;
+  background-color: rgba(52, 160, 172, 0.766);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+}
+
+/* .checkHab input[type="checkbox"] {
+  transform: scale(
+    2.8
+  ); Multiplica el tamaño original (1.8 veces más grande)
+  margin: 10px;
+  cursor: pointer;
+  color: aliceblue;
+} */
+
+.checkHab input[type="checkbox"] {
+  /* 1. Quitamos el diseño por defecto del navegador */
+  appearance: none;
+  -webkit-appearance: none; /* Soporte para Safari/Chrome viejo */
+
+  /* 2. Definimos el tamaño exacto que queremos */
+  width: 40px;
+  height: 40px;
+
+  /* 3. Le damos estilo a nuestra casilla personalizada */
+  border: 2px solid #5c6bc0;
+  border-radius: 6px;
+  background-color: #fff;
+  cursor: pointer;
+  display: inline-block;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* 4. ¿Qué pasa cuando se selecciona (:checked)? */
+.checkHab input[type="checkbox"]:checked {
+  background-color: #2ed07a; /* Color de fondo al activarse */
+  border-color: #5c6bc0;
+}
+
+/* 5. Creamos el gancho/check blanco usando un pseudoelemento */
+.checkHab input[type="checkbox"]:checked::before {
+  content: "✓";
+  position: absolute;
+  color: white;
+  font-size: 20px; /* Tamaño del gancho */
+  font-weight: bold;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Lo centra perfectamente */
+}
+
+/* .historialHabito {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  justify-content: center;
+  margin-bottom: 15px;
+} */
+
+.btnCheck {
+  margin: 5px;
+  width: 40px;
+  height: 40px;
+  background-color: #2ed07a;
+  color: white;
+  font-size: 1.5rem;
+  border-radius: 7px;
+  border: none;
+}
+
+.btnCancelado {
+  margin: 5px;
+  width: 40px;
+  height: 40px;
+  background-color: #d0392e;
+  color: white;
+  font-size: 1.5rem;
+  border-radius: 7px;
+  border: none;
+}
+
+.cuadros-container {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.titleRacha {
+  margin: 0;
+  margin-bottom: 5px;
+}
+
+.cuadrito {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease; /* Hace que el cambio de color sea suave */
+}
+
+.verde {
+  background-color: #2ecc71;
+}
+.rojo {
+  background-color: #e74c3c;
+}
+.gris {
+  background-color: #bdc3c7;
+}
+
+dialog {
+  border: none;
+  border-radius: 8px;
+  padding: 9px;
+  z-index: 50;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 90%;
+  width: 850px;
+  height: 600px;
+}
+
+/* Opcional: Esto estiliza el fondo oscuro detrás del diálogo */
+dialog::backdrop {
+  background-color: rgba(71, 71, 71, 0.805); /* Fondo semi-transparente */
+  backdrop-filter: blur(4px); /* Efecto borroso moderno */
+}
+
+.slide-container.bleed-image-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0; /* Sin padding para que la imagen toque los bordes */
+  align-items: start;
+  background-color: #1e293b;
+  font-family: "Inter", sans-serif;
+  width: 95%;
+  height: 98%;
+  overflow: hidden;
+  position: relative;
+  border-radius: 9px;
+  margin: auto;
+  position: relative;
+}
+
+.bleed-image-layout .content-container {
+  padding: 15px;
+  padding-top: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: 100%;
+  z-index: 2;
+}
+
+.bleed-image-layout h2 {
+  font-size: 2.3rem;
+  margin-bottom: 10px;
+  margin-top: 5px;
+  color: #e1e1e1;
+  font-family: "Playfair Display", serif;
+  line-height: 1.1;
+}
+
+.bleed-image-layout p {
+  color: #cbd5e1;
+  font-size: 21px;
+  line-height: 1.4;
+  margin-bottom: 25px;
+}
+
+/* Caja de Invitación Especial */
+.invitacion-box {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid #38bdf8;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+/* .invitacion-box h4 {
+  color: #38bdf8;
+  margin: 0 0 10px 0;
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+} */
+
+.invitacion-box p {
+  color: #f8fafc;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* Botones */
+.button-group {
+  display: flex;
+  gap: 20px;
+}
+
+.btn-primary {
+  background: #38bdf8;
+  color: #0f172a;
+  padding: 15px 40px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.btn-secondary {
+  border: 1px solid #334155;
+  color: #f8fafc;
+  padding: 15px 40px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Contenedor de Imagen Derecha */
+.bleed-image-layout .image-container {
+  height: 720px;
+  overflow: hidden;
+}
+
+.bleed-image-layout img.bleed-image-side {
+  width: 100%;
+  height: 100%;
+  /* object-fit: cover; */
+  object-position: center;
+}
+
+.btnCloseDialog {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 30;
+  background-color: #e74c3c;
+  color: #bdc3c7;
+  width: 50px;
+  height: 45px;
+  border: none;
+  border-radius: 7px;
+  font-weight: 800;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btnCloseDialog:hover {
+  background-color: #cd2412;
+}

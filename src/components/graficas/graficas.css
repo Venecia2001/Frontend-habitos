@@ -1,0 +1,193 @@
+.espacioGraficas {
+  width: 100%;
+  min-height: 75vh;
+  background-color: darkcyan;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contedorTextAndGraficas {
+  width: 70%;
+  height: 100%;
+  display: flex;
+  background-color: #dce8f7;
+}
+
+.infoEstadisticas {
+  width: 50%;
+  margin-right: 5px;
+  padding: 12px;
+}
+
+.infoEstadisticas h2 {
+  font-size: 2rem;
+  margin-top: 25px;
+  margin-bottom: 20px;
+  text-align: center;
+  color: rgb(20, 180, 220);
+}
+
+.textoIntrocutorioDelSeguimiento {
+  margin-top: 40px;
+  font-size: 1.4rem;
+  color: #303030;
+}
+
+.estadisticasHabitosRegulares {
+  width: 50%;
+}
+
+/* codigo de prueba para el mapa de racha */
+
+.contenedor-racha-demo {
+  background-color: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 12px;
+  padding: 15px;
+  max-width: 450px;
+  margin: 20px auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.encabezado-racha {
+  display: flex;
+  justify-content: center;
+
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.meta-info h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #24292e;
+}
+
+.numero-fuego {
+  color: #ff5a00; /* Color naranja fuego */
+  animation: parpadeoFuego 2s infinite ease-in-out;
+}
+
+.sub-habito {
+  margin: 0 0 0 0;
+  font-size: 0.85rem;
+  color: #586069;
+}
+
+.badge-record {
+  background-color: #f6f8fa;
+  border: 1px solid #d1d5da;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #24292e;
+  font-weight: 600;
+}
+
+/* Contenedor del Mapa de calor */
+/* .contenedor-mapa-calor {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  justify-content: center;
+} */
+
+.contenedor-mapa-calor {
+  display: flex;
+  justify-content: center;
+
+  /* Forzamos a que la leyenda y el grid se alineen perfectamente al centro */
+  align-items: center;
+
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+/* .leyenda-dias {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 85px;
+  font-size: 0.7rem;
+  color: #6a737d;
+} */
+
+/* La magia del Grid estilo GitHub */
+.grid-github {
+  display: grid;
+  /* Creamos 4 columnas (una por semana) */
+  grid-template-columns: repeat(4, 1fr);
+  /* Forzamos a que tenga 7 filas (los días de la semana) */
+  grid-template-rows: repeat(7, 1fr);
+  /* Cambiamos el flujo para que rellene de arriba a abajo antes de pasar a la siguiente columna */
+  grid-auto-flow: column;
+  gap: 4px;
+}
+
+.nodo-dia {
+  width: 35px;
+  height: 18px;
+  border-radius: 2px;
+  transition: background-color 0.2s ease;
+}
+
+/* Colores estilo GitHub Productividad (tonos verdes) */
+.nodo-dia.completado {
+  background-color: #2ecc71; /* Verde brillante llamativo */
+  border: 1px solid #27ae60;
+}
+
+.nodo-dia.vacio {
+  background-color: #ebedf0; /* Gris apagado para días vacíos */
+}
+
+.pie-tarjeta {
+  margin: 15px 0 0 0;
+  font-size: 0.8rem;
+  color: #6a737d;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Animación sutil de respiración para el texto del fuego */
+@keyframes parpadeoFuego {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+}
+
+.leyenda-dias {
+  display: grid;
+  /* 1. Mismas 7 filas que el calendario */
+  grid-template-rows: repeat(7, 1fr);
+
+  /* 2. ¡CRUCIAL! Debe tener exactamente el mismo GAP que tu .grid-github */
+  gap: 4px;
+
+  font-size: 0.75rem;
+  color: #6a737d;
+
+  /* 3. Centra la letra verticalmente respecto a su fila */
+  align-items: center;
+  text-align: right;
+  margin-right: 10px;
+
+  /* 4. Resetea el alto de línea para que la letra no ocupe más espacio del debido */
+  line-height: 1.5;
+}

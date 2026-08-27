@@ -1,0 +1,93 @@
+.areaEstadisticasApp {
+  width: 100%;
+  min-height: 100vh;
+  background-color: rgb(237 237 237 / 84%);
+}
+
+.divEstaditicasCentrado {
+  width: 80%;
+  min-height: 100vh;
+  margin: auto;
+  background-color: rgba(71, 61, 139, 0.022);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Contenedor principal */
+.conjuntoDeDatosRelevantes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(31%, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+  max-width: 1100px;
+  height: 240px;
+  margin: 0 auto;
+}
+
+/* Base común para todas las tarjetas */
+.cardDatosImportantes {
+  position: relative;
+  background: linear-gradient(135deg, #1e2b42 0%, #101726 100%);
+  border-radius: 16px;
+  padding: 1.5rem;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Línea diagonal decorativa */
+.cardDatosImportantes::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Dibuja una línea azul neón muy fina que cruza la tarjeta */
+  background: linear-gradient(
+    135deg,
+    transparent 49.2%,
+    #38bdf8 49.5%,
+    #38bdf8 50.5%,
+    transparent 50.8%
+  );
+  pointer-events: none; /* Permite interactuar con el contenido detrás */
+  opacity: 0.6;
+}
+
+/* Título (Parte superior izquierda) */
+.cardTitulo {
+  align-self: flex-start;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #94a3b8;
+  max-width: 70%;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 1;
+}
+
+/* Número (Parte inferior derecha) */
+.cardValor {
+  align-self: flex-end;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  z-index: 1;
+}
+
+.tituloEstadisticasApp {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1b1b1b;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  z-index: 1;
+}

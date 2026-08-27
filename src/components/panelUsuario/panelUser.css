@@ -1,0 +1,270 @@
+.contedorPrincipalPanel {
+  width: 100%;
+  min-height: 90vh;
+  background-color: rgb(255, 252, 248);
+  color: rgb(51, 51, 51);
+}
+
+.CabezeraDatosUsuario h1,
+h2 {
+  color: rgb(26, 26, 26);
+}
+
+.habitosDelDia {
+  width: 80%;
+  min-height: 45vh;
+  padding: 8px;
+  margin: auto;
+  /* background-color: rgb(199, 255, 233); */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contenedorSecundarioCentrado {
+  width: 85%;
+  min-height: 45vh;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.tarjetaHabitoDelDia {
+  width: 290px;
+  min-height: 265px;
+  /* padding: 12px; */
+  background-color: rgb(199, 255, 233);
+  box-sizing: border-box;
+  border: 1px solid teal;
+  border-radius: 7px;
+  box-shadow: 1px 2px 3px 1px rgb(39, 39, 39);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* ustify-content: center;j */
+  margin: 8px;
+}
+
+.tarjetaHabitoDelDia h3,
+h4 {
+  margin: 2px;
+}
+
+.titleCapitalize {
+  text-transform: capitalize;
+}
+
+.tarjetaHabitoDelDia form {
+  display: flex;
+  flex-direction: column;
+}
+
+.titulo_habito {
+  width: 100%;
+  height: 70px;
+  padding: 4px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  background-color: rgb(255, 251, 246);
+  color: rgb(35, 35, 35);
+  border-radius: 7px;
+  position: relative;
+  overflow: hidden;
+}
+
+.titulo_habito.completado::after {
+  content: ""; /* Puedes usar un emoji como '✅', '✔' o dejarlo solo como color */
+  font-size: 10px;
+  color: white;
+
+  /* Posicionamiento en la esquina superior derecha */
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  /* Crea la forma de triángulo verde */
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 35px 35px 0;
+  border-color: transparent #008100 transparent transparent; /* Verde emerald */
+
+  /* Posiciona el emoji/texto dentro del triángulo */
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.divInputAndBtn {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.divInputAndBtn input {
+  padding: 8px;
+  background-color: aliceblue;
+  color: rgb(77 77 77);
+  width: 50%;
+  border: 1px solid #dddddd;
+  border-radius: 7px;
+  font-family: fantasy;
+}
+
+.segmentoDeCompletar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+input[type="checkbox"] {
+  color: #d7d7d7 !important;
+  accent-color: #52c9bb; /* Cambia el color azul nativo por el verde de tu interfaz */
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+
+  /* Color en reposo (desmarcado) */
+  background-color: #e5e5e5; /* Cambia esto por el tono que prefieras */
+  border: 1.5px solid #e7e7e7;
+  border-radius: 3px;
+
+  display: inline-grid;
+  place-content: center;
+  transition: all 0.2s ease;
+}
+
+/* Color cuando el usuario le da clic (marcado) */
+input[type="checkbox"]:checked {
+  background-color: #008100;
+  border-color: #52c9bb;
+}
+
+/* Dibuja el Check (chulito) blanco cuando está marcado */
+input[type="checkbox"]:checked::before {
+  content: "✓";
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.btnGuardarProgreso {
+  width: 40%;
+  height: 35px;
+  background-color: #52c9bb;
+  border: none;
+  border-radius: 8px;
+}
+
+.btnGuardarProgresoNoCuantificable {
+  width: 98%;
+  height: 35px;
+  background-color: #52c9bb;
+  border: none;
+  border-radius: 8px;
+  margin: auto;
+  margin-top: 12px;
+}
+
+.btnGuardarProgresoNoCuantificable:hover {
+  background-color: rgb(117, 195, 198);
+}
+
+.btnGuardarProgreso:hover {
+  background-color: rgb(117, 195, 198);
+}
+
+.parrafoLugar {
+  font-family: ui-monospace;
+  font-size: 15px;
+}
+
+.completado {
+  background-color: rgb(255 251 246) !important;
+  color: #414141;
+  border-bottom: 3px solid #00bf00;
+}
+
+.btnDesacticado {
+  /* 1. Previene todo tipo de clics y eventos hover */
+  pointer-events: none;
+
+  /* 2. Indica visualmente el estado inactivo con el cursor */
+  cursor: not-allowed;
+
+  /* 3. Reduce la intensidad visual (tono apagado/grisáceo) */
+  opacity: 0.55;
+  background-color: #cbd5e1; /* Gris neutro o atenuado */
+  color: #64748b;
+  border-color: #cbd5e1;
+
+  /* 4. Remueve sombras de elevación si las tiene en estado activo */
+  box-shadow: none;
+}
+
+.PanelInformativoDeHabitos {
+  width: 80%;
+  min-height: 70px;
+  display: flex;
+  justify-content: space-between;
+  margin: auto;
+  box-sizing: border-box;
+
+  padding: 5px;
+  border-bottom: 3px solid skyblue;
+}
+
+.btnDefinirEstado {
+  display: flex;
+  gap: 8px;
+  background-color: #1e293b; /* Fondo oscuro tipo slate */
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  width: fit-content;
+}
+
+/* Estilo base para todos los botones */
+.btnDefinirEstado button {
+  background: transparent;
+  border: none;
+  color: #94a3b8; /* Texto sobrio en tono gris neutro */
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  outline: none;
+}
+
+/* Transición suave al pasar el cursor */
+.btnDefinirEstado button:hover {
+  color: #f8fafc;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Estado activo (Filtro seleccionado) */
+.btnDefinirEstado button.activo {
+  background-color: #3b82f6; /* Azul limpio y profesional */
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
+}
+
+/* Animación al hacer clic */
+.btnDefinirEstado button:active {
+  transform: scale(0.97);
+}

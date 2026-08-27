@@ -1,0 +1,86 @@
+.espAdmin {
+  width: 100%;
+  min-height: 100vh;
+  background-color: rgb(214, 231, 249);
+  padding-top: 25px;
+}
+
+.tituloGestionUsuarios {
+  margin: 0;
+  margin-bottom: 25px;
+}
+
+.dialogEditRolAndEstatus {
+  background-color: rgb(30, 37, 79);
+  color: rgb(255, 255, 255);
+  width: 90%;
+  max-width: 500px;
+  max-height: 300px;
+
+  /* Centrado absoluto asegurado */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  /* Quitar bordes por defecto del navegador */
+  border: none;
+  border-radius: 12px;
+  z-index: 1000;
+}
+
+/* Opcional: Oscurecer el fondo cuando se abre con .showModal() */
+.dialogEditRolAndEstatus::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+}
+.contenidoInternoDialogEditUsersa {
+  position: relative;
+}
+
+.tituloEditUserFromAdmin {
+  margin-top: 15px;
+  margin-bottom: 25px;
+  color: white;
+  font-size: 2rem;
+}
+
+.btnCloseDialog {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  width: 45px;
+  height: 20;
+  background-color: rgb(212, 21, 21);
+  color: white;
+  border: none;
+  border-radius: 7px;
+}
+
+.btnEmogiEdit {
+  background-color: transparent;
+  font-size: 1.1rem;
+  border: none;
+}
+
+.btnEmogiEdit:hover {
+  color: azure;
+  cursor: pointer;
+}
+
+.btnEnviarDatos {
+  width: 80%;
+  height: 40px;
+  border: none;
+  border-radius: 12px;
+  background-color: rgb(0, 128, 68);
+  color: white;
+  font-weight: 600;
+  margin: auto;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.btnEnviarDatos:hover {
+  background-color: rgb(9, 159, 89);
+}

@@ -1,0 +1,46 @@
+header {
+  width: 100%;
+  min-height: 60px;
+  background-color: aliceblue;
+  color: rgb(33, 33, 33);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.logoHA {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 5px;
+  color: blue;
+}
+
+.logoHA h2 {
+  color: cornflowerblue;
+}
+
+.enlaces_header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  list-style: none;
+}
+
+.enlaces_header a {
+  text-decoration: none;
+  color: rgb(0, 70, 110);
+  font-size: 1rem;
+  font-weight: normal;
+  /* font-weight: 500; */
+}
+
+.inicioEnlace {
+  font-weight: normal !important;
+}
+
+.enlaces_header a:hover {
+  color: rgb(25, 106, 255);
+  border-bottom: 1px solid rgb(136, 218, 253);
+}

@@ -1,0 +1,25 @@
+.body {
+  background-color: darkslategray;
+}
+
+.FormRegistro {
+  width: 60%;
+  min-height: 75vh;
+}
+
+.FormRegistro form {
+  width: 80%;
+  min-height: 400px;
+  margin: auto;
+  background-color: rgb(192, 214, 255);
+  border-radius: 16px;
+  padding-top: 20px;
+}
+
+.contenedoRegistro {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}

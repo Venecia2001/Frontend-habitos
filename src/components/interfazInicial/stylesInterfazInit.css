@@ -1,0 +1,61 @@
+.contentCompleto {
+  width: 100%;
+  min-height: 90vh;
+  background-color: rgb(84, 93, 225);
+}
+
+.contentCentrado {
+  width: 100%;
+  display: flex;
+  flex-direction: row-reverse;
+  background-image: url(../../imagenes/Habitos-de-estudio.jpg);
+  background-size: cover;
+  background-position: center;
+}
+
+.contentImg {
+  width: 50%;
+  height: 90vh;
+  /* background-color: cornflowerblue; */
+}
+
+.contenMensajeInicial {
+  width: 50%;
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+  background-color: cornflowerblue;
+  /* El secreto: recortamos la parte derecha para crear el ángulo */
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
+  z-index: 1; /* Asegura que esta sección esté por encima */
+}
+
+.DivMensaje {
+  width: 70%;
+}
+
+.DivMensaje p {
+  font-size: 1.2rem;
+  color: antiquewhite;
+}
+
+.BtnRegistro {
+  width: 240px;
+  height: 50px;
+  background-color: rgb(105, 185, 105);
+  border-radius: 8px;
+  border: none;
+  font-size: 1.2rem;
+}
+
+.BtnRegistro a {
+  color: rgb(238, 238, 238);
+  text-decoration: none;
+}
+
+.BtnRegistro:hover {
+  background-color: rgb(78, 202, 78);
+}
