@@ -20,6 +20,7 @@ import CrudHbts from "./components/crudHabitos/CrudHbts";
 import EstadisticaHabito from "./components/estadisticas/EstadisticaHabito";
 import MiPerfil from "./components/PerfilUser/MiPerfil";
 import PanelEstadisticoAdmin from "./components/panelControlAdmin/PanelEstadisticoAdmin";
+import HabitosPiezas from "./components/seccionInformativa/HabitosPiezas";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -64,7 +65,7 @@ function App() {
           element={
             <>
               <InterfazInit />
-              <InterfazInformativa />
+              <HabitosPiezas />
               <ListShow />
               <TarjetasSugerencias />
               <GraficasHabitos />

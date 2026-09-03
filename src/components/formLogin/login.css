@@ -3,14 +3,17 @@
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  background-color: #001848; /* Fondo claro para resaltar la sombra */
+  background-image: url("../../imagenes/habitosFondosjpg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
 /* La Tarjeta con efecto de profundidad */
 .login-card {
   background: #ffffff;
-  padding: 2.5rem;
+  padding: 2rem;
   border-radius: 12px;
   width: 100%;
   max-width: 400px;
@@ -65,7 +68,7 @@
 .login-btn {
   width: 100%;
   padding: 0.75rem;
-  background-color: #2563eb;
+  background-color: teal;
   color: white;
   border: none;
   border-radius: 6px;
@@ -78,7 +81,7 @@
 }
 
 .login-btn:hover {
-  background-color: #1d4ed8;
+  background-color: rgb(2, 157, 157);
 }
 
 /* Mensajes de feedback */

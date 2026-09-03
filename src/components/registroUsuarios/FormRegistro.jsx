@@ -39,10 +39,10 @@ function FormRegistro() {
 
   return (
     <div className="contenedoRegistro">
-      <h2>Registrate y cambia ahora</h2>
       <div className="FormRegistro">
         <form action="" onSubmit={handleSubmit(enviar)}>
-          <h3>¡Regístrate Ahora!</h3>
+          <h2 className="tituloRegistro">Registrate </h2>
+          <h2>¡Comienza tu cambio ahora!</h2>
 
           {/* Campo: Nombre */}
           <div className="IconoInput">

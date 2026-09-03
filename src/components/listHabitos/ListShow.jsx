@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./stileList.css";
 import imgDialog from "../../imagenes/hareLoImposible.png";
 
@@ -6,6 +6,20 @@ function ListShow() {
   const [historial, setHistorial] = useState([1, 1, null, 1, 0]);
   const [historialSecond, setHistorialSecond] = useState([1, 1, null, 1, 1]);
   const [btnDialog, setBtnDialog] = useState(false);
+
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (btnDialog) {
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      if (dialog.open) dialog.close();
+    }
+  }, [btnDialog]);
 
   const habitoRealizado = () => {
     const nuevoHistorial = [...historial.slice(1), 1];
@@ -22,23 +36,24 @@ function ListShow() {
   };
 
   const habitoRealizadoSecond = () => {
-    console.log("si se estas renderizando el second");
     const nuevoHistorialSecond = [...historialSecond.slice(1), 1];
     setHistorialSecond(nuevoHistorialSecond);
     finalizarSimulacion();
+    setBtnDialog(true);
   };
 
   const habitoOmitidoSecond = () => {
     const nuevoHistorialSecond = [...historialSecond.slice(1), 0];
     setHistorialSecond(nuevoHistorialSecond);
     finalizarSimulacion();
+    setBtnDialog(true);
   };
 
   const finalizarSimulacion = () => {
     // setBotonesDeshabilitados(true);
     // Aquí disparas tu modal de registro o alerta
     setTimeout(() => {
-      alert("¡Buen trabajo! Regístrate para guardar tus rachas reales.");
+      console.log("¡Buen trabajo! Regístrate para guardar tus rachas reales.");
     }, 400); // Pequeño delay para que vean la animación primero
   };
 
@@ -49,7 +64,7 @@ function ListShow() {
   return (
     <div className="listHabitosMuestra">
       <div className="divListHabitosMuestra">
-        <h2>Habitos registrados</h2>
+        <h2 className="tituloHabitosPrueva">Habitos registrados</h2>
         <div className="itenHabitosRegistrados">
           <div className="informacionHabitoReg">
             <div className="TituloHabito">
@@ -131,7 +146,7 @@ function ListShow() {
             </button>
           </div>
         </div>
-        <dialog open={btnDialog}>
+        <dialog ref={dialogRef}>
           <button className="btnCloseDialog" onClick={closeDialog}>
             X
           </button>

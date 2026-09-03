@@ -48,6 +48,13 @@
   background-color: rgb(248 249 250);
   border-radius: 8px;
   padding: 10px;
+
+  /* Propiedades clave para evitar el desbordamiento en CSS Grid */
+  min-width: 0; /* <--- IMPORTANTE: Permite que el grid colapse más allá del contenido */
+  width: 100%; /* Asegura que ocupe el ancho de su columna */
+  max-width: 100%; /* Limita el ancho máximo al contenedor padre */
+  overflow: hidden; /* Recorta cualquier elemento que intente salir del borde redondeado */
+  box-sizing: border-box; /* Incluye el padding dentro del cálculo del ancho */
 }
 
 .diasSemanaComprometidos {
@@ -239,10 +246,11 @@
 
 .contenedor-mapa-calor {
   display: flex;
+  flex-direction: column !important;
   justify-content: flex-start;
 
   /* Forzamos a que la leyenda y el grid se alineen perfectamente al centro */
-  align-items: center;
+  align-items: baseline;
 
   background-color: #f8f9fa;
   padding: 15px;
@@ -401,4 +409,71 @@
   height: 20px;
   border-radius: 3px;
   box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .divCentradoWithInfo {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .TitulosSecciones {
+    font-size: 1.1rem;
+  }
+
+  .divSegmentoDiasAndTotalCompletados {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tarjeticaPorcentaje {
+    width: 95%;
+  }
+
+  .tarjeticaPorcentaje {
+    margin-bottom: 12px;
+  }
+
+  .tarjeticaPorcentajeAcumulado {
+    width: 98%;
+    font-size: 1rem;
+  }
+
+  .porcentajeTitle {
+    font-size: 0.8rem;
+  }
+
+  .divSegmentoRachaActualAndHistorica {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .porcentajeNumber {
+    font-size: 1rem;
+  }
+
+  .botonesFiltro button {
+    margin-bottom: 8px;
+  }
+
+  .contenedorBotonesFiltros {
+    width: 90%;
+  }
+
+  .mapaDeCalor {
+    /* o el nombre de tu tarjeta contenedora principal */
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden; /* Evita que los hijos sobresalgan visualmente */
+    box-sizing: border-box;
+  }
+
+  /* 2. Contenedor interno que lleva el scroll de la gráfica */
+  .contenedor-mapa-calor {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto; /* Activa el scroll interno si el gráfico no cabe */
+    overflow-y: hidden;
+    box-sizing: border-box;
+  }
 }

@@ -59,3 +59,47 @@
 .BtnRegistro:hover {
   background-color: rgb(78, 202, 78);
 }
+
+@media (max-width: 640px) {
+  .contentCentrado {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .contentImg {
+    width: 100%;
+    height: 90vh;
+    /* background-color: cornflowerblue; */
+  }
+
+  .contentImg::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Capa negra con 50% de transparencia */
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+  }
+
+  .contenMensajeInicial {
+    width: 90%;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    background-color: transparent;
+    position: absolute;
+    top: -45px;
+    left: -25px;
+  }
+
+  .DivMensaje {
+    width: 70%;
+  }
+}

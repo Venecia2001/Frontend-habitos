@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./crudHbts.css";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router-dom";
@@ -7,10 +7,42 @@ import FormEditHabitos from "./FormEditHabitos";
 function CrudHbts({ user }) {
   const [habitosList, setHabitosList] = useState([]);
   const [habitoSeleccionadoEdit, setHabitoSeleccionadoEdit] = useState([]);
-  const [dialogEdit, setDialogEdit] = useState(false);
-  const [dialogCreate, setDialogCreate] = useState(false);
+  const [dialogEditar, setDialogEdit] = useState(false);
+  const [btnInteractivoExtra, setBtnInteractivoExtra] = useState("");
+
   const [changeHabitos, setChangeHabitos] = useState(false);
   const [inputSearch, setInputSearch] = useState("");
+  const [btnDialogCreateHabito, setBtnDialogCreateHabito] = useState(false);
+
+  const dialogRef = useRef(null);
+  const dialogRefEdit = useRef(null);
+  console.log("el valor del dialogEdit ahora es", dialogEditar);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (btnDialogCreateHabito) {
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      if (dialog.open) dialog.close();
+    }
+  }, [btnDialogCreateHabito]);
+
+  console.log("esto viene del componente hijo", btnInteractivoExtra);
+
+  useEffect(() => {
+    const dialogEdit = dialogRefEdit.current;
+    if (!dialogEdit) return;
+
+    if (dialogEditar) {
+      if (!dialogEdit.open) dialogEdit.showModal();
+      dialogEdit.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      if (dialogEdit.open) dialogEdit.close();
+    }
+  }, [dialogEditar]);
 
   useEffect(() => {
     if (!user || !user.id) return;
@@ -37,10 +69,15 @@ function CrudHbts({ user }) {
   };
 
   const peticionBusqueda = async () => {
+    // let caracteresLimpios = inputSearch.thim();
     // Opcional: si la búsqueda está vacía, puedes volver a cargar todos los hábitos
     if (!inputSearch.trim()) {
       setChangeHabitos(!changeHabitos);
       return;
+    }
+
+    if (inputSearch.trim().length < 3) {
+      return; // No hace la petición al backend
     }
 
     const payload = {
@@ -65,21 +102,26 @@ function CrudHbts({ user }) {
 
   // useEffect con Debounce para la búsqueda automática
   useEffect(() => {
-    // Creamos un temporizador que esperará 400ms antes de ejecutar la petición
     const timer = setTimeout(() => {
-      if (!inputSearch.trim()) {
-        // Si el input se vacía, recargamos la lista completa
-        setChangeHabitos(!changeHabitos);
-      } else {
-        // Si hay texto, ejecutamos la búsqueda en el servidor
-        peticionBusqueda();
-      }
-    }, 400);
+      const busquedaLimpia = inputSearch.trim();
 
-    // Limpieza: si el usuario vuelve a escribir antes de los 400ms,
-    // se cancela el temporizador anterior y empieza uno nuevo
+      // 1. Si está vacío, recargamos la lista completa
+      if (busquedaLimpia.length === 0) {
+        setChangeHabitos(!changeHabitos);
+        return;
+      }
+
+      // 2. Si tiene menos de 3 caracteres, bloqueamos la búsqueda
+      if (busquedaLimpia.length < 3) {
+        return; // No hace la petición al backend
+      }
+
+      // 3. Si tiene 3 o más caracteres, buscamos en el servidor
+      peticionBusqueda();
+    }, 500);
+
     return () => clearTimeout(timer);
-  }, [inputSearch]); // Se activa cada vez que cambia 'inputSearch'
+  }, [inputSearch]);
 
   const obtenerFechaActual = () => {
     const hoy = new Date();
@@ -121,7 +163,7 @@ function CrudHbts({ user }) {
     if (result) {
       console.log("lo que devuelve el servidor a la hora de crear es:", result);
       reset();
-      setDialogCreate(false);
+      setBtnDialogCreateHabito(false);
       setChangeHabitos(!changeHabitos);
     }
 
@@ -142,6 +184,7 @@ function CrudHbts({ user }) {
     if (habitoParaEditar) {
       setHabitoSeleccionadoEdit(habitoParaEditar);
       setDialogEdit(true);
+      console.log("se esta preparando pra editr");
     }
   };
 
@@ -169,7 +212,7 @@ function CrudHbts({ user }) {
   };
 
   const handleOpenDialog = () => {
-    setDialogCreate(true);
+    setBtnDialogCreateHabito(true);
   };
 
   const handleClose = () => {
@@ -177,7 +220,7 @@ function CrudHbts({ user }) {
   };
 
   const handleCloseCreate = () => {
-    setDialogCreate(false);
+    setBtnDialogCreateHabito(false);
   };
 
   return (
@@ -193,11 +236,13 @@ function CrudHbts({ user }) {
               value={inputSearch}
               onChange={valorBusqueada}
             />
-            <button onClick={peticionBusqueda}>Buscar</button>
+            <button className="btnBusquedaHabito" onClick={peticionBusqueda}>
+              Buscar
+            </button>
           </div>
         </div>
 
-        <dialog className="dialogFormCreate" open={dialogCreate}>
+        <dialog className="dialogFormCreate" ref={dialogRef}>
           <div className="formCrateHabito">
             <button className="btnClose" onClick={handleCloseCreate}>
               X
@@ -346,9 +391,11 @@ function CrudHbts({ user }) {
             </thead>
             <tbody>
               {habitosList &&
-                habitosList.map((habito) => (
+                habitosList?.map((habito) => (
                   <tr key={habito.id}>
-                    <td>{habito.title}</td>
+                    <td className="resaltadoCuandoEsResponsive">
+                      {habito.title}
+                    </td>
                     <td>{habito.lugar}</td>
                     <td>
                       {new Date(habito.fecha_inicio).toLocaleDateString()}
@@ -409,7 +456,7 @@ function CrudHbts({ user }) {
             </tfoot>
           </table>
         </div>
-        <dialog className="dialogFormEdit" open={dialogEdit}>
+        <dialog className="dialogFormEdit" ref={dialogRefEdit}>
           <button className="btnClose" onClick={handleClose}>
             X
           </button>
@@ -418,6 +465,7 @@ function CrudHbts({ user }) {
             habitoSeleccionado={habitoSeleccionadoEdit}
             resetear={setChangeHabitos}
             setdialogEdit={setDialogEdit}
+            setBtnInteractivoExtra={setBtnInteractivoExtra}
           />
         </dialog>
       </div>

@@ -91,3 +91,11 @@
   text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
   z-index: 1;
 }
+
+@media (max-width: 720px) {
+  .conjuntoDeDatosRelevantes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+}

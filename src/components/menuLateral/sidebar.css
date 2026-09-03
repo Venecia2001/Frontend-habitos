@@ -16,6 +16,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
 }
 
 .sidebar-logo h2 {
@@ -87,4 +88,84 @@
 
 .btn-logout-sidebar:hover {
   background-color: #dc2626;
+}
+
+.btn-close-mobile {
+  display: none;
+}
+
+/* --- Overlay de fondo --- */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 998; /* Justo debajo de la sidebar */
+}
+
+.sidebar-overlay.active {
+  display: block; /* Se muestra cuando isOpen es true */
+}
+
+/* --- Botón Hamburguesa Flotante --- */
+.btn-menu-mobile {
+  display: none; /* Oculto en PC */
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 997;
+  background-color: #1e293b;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* --- Reglas exclusivas para pantallas pequeñas (Móvil) --- */
+@media (max-width: 768px) {
+  .btn-menu-mobile {
+    display: block; /* Muestra la hamburguesa en celular */
+  }
+
+  .btn-close-mobile {
+    background-color: #f6f6f6 !important;
+
+    color: #ef4444;
+    border: none;
+    border-radius: 12px;
+    width: 28px;
+    height: 47px;
+    position: absolute;
+    right: -30px;
+    text-align: center;
+    display: flex;
+
+    align-items: center !important;
+  }
+
+  .material-symbols-outlined {
+    margin: 0;
+  }
+
+  .sidebar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 999;
+
+    /* OCULTAR FUERA DE PANTALLA POR DEFECTO */
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  /* CLAVE: Cuando React le agrega la clase .open la desplaza hacia adentro */
+  .sidebar-container.open {
+    transform: translateX(0);
+  }
 }

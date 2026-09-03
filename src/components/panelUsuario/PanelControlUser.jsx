@@ -15,9 +15,6 @@ function PanelControlUser({ user }) {
   });
 
   const enviarAlBackend = async (datosHistorial) => {
-    console.log("Enviando solo este hábito:", datosHistorial);
-    // Agregamos la fecha local exacta
-
     try {
       const res = await fetch("http://localhost:1234/habitos/historial", {
         method: "POST",
@@ -86,7 +83,7 @@ function PanelControlUser({ user }) {
     }
 
     habitosPorDia();
-  }, [diaActual]);
+  }, [diaActual, filtro]);
 
   console.log(habitosDelDia);
   // const fitradoPorCompletados = () => {
@@ -102,7 +99,7 @@ function PanelControlUser({ user }) {
         <h2>¡Hola, {user.name}! 👋</h2>
       </div>
       <div className="PanelInformativoDeHabitos">
-        <div>
+        <div className="TituloDescartableEnResponsive">
           <h2>Control Habitos</h2>
         </div>
         <div className="FiltroCompletados">

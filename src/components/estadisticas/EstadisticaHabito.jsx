@@ -259,7 +259,7 @@ function EstadisticaHabito({ user }) {
                   {habitoEstadisticas.nota}
                 </p>
               )}
-              <p>Id: {habitoEstadisticas.id}</p>
+              {/* <p>Id: {habitoEstadisticas.id}</p> */}
             </div>
           )}
         </div>
@@ -334,7 +334,12 @@ function EstadisticaHabito({ user }) {
                 </div>
                 <div className="porcentajeNumber">
                   <p>{habitoPorcentaje?.total_progreso_acumulado}</p>
-                  <p>{habitoEstadisticas?.unidad_medida}</p>
+                  <p>
+                    {habitoEstadisticas?.unidad_medida?.toLowerCase() ===
+                    "repeticiones"
+                      ? "reps."
+                      : habitoEstadisticas?.unidad_medida}
+                  </p>
                 </div>
               </div>
             )}

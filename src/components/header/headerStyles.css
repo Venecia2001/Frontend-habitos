@@ -36,11 +36,84 @@ header {
   /* font-weight: 500; */
 }
 
-.inicioEnlace {
+/* .inicioEnlace {
   font-weight: normal !important;
-}
+} */
 
 .enlaces_header a:hover {
   color: rgb(25, 106, 255);
   border-bottom: 1px solid rgb(136, 218, 253);
+}
+
+/* ---------------------------------------------Menu Hamburguesa ------------------------------------------------- */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background-color: #f0f8ff;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 1.5rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #0056b3;
+  font-weight: 500;
+}
+
+/* Ocultar botón en escritorio */
+.hamburger-btn {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburger-btn span {
+  width: 25px;
+  height: 3px;
+  background-color: #0056b3;
+  border-radius: 2px;
+}
+
+/* Adaptación Mobile */
+@media (max-width: 768px) {
+  .hamburger-btn {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 78px;
+    right: 0;
+    width: 100%;
+    background-color: #f0f8ff;
+    padding: 1rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 30;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links.active a:hover {
+    color: rgb(23, 47, 68);
+  }
 }

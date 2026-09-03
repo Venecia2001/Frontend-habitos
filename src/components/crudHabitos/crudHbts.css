@@ -22,7 +22,7 @@
   width: 35%;
   height: max-content;
   min-height: auto;
-  background-color: #1f2020a6;
+  background-color: #1f202031;
   border: none;
 }
 
@@ -59,6 +59,10 @@
   color: white;
   font-weight: 600;
   background: #29c59e;
+}
+
+.btnBusquedaHabito {
+  width: 45% !important;
 }
 
 .formCrateHabito {
@@ -240,6 +244,7 @@ select {
   background-color: #e2e8f0;
   color: #1e293b;
   padding: 12px;
+  margin-top: 5px;
 }
 
 .divDialogEdit {
@@ -331,4 +336,70 @@ select {
   text-decoration: none;
   color: #1f2020;
   font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  /* Ocultar encabezados de la tabla */
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+  thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+
+  tr {
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    /* padding: 10px; */
+  }
+
+  td {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .resaltadoCuandoEsResponsive {
+    background-color: #1e293b;
+    color: #e0e0e0;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  /* Mostrar la etiqueta del encabezado usando atributos data-* */
+  td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: #333;
+  }
+
+  .buscarHabito {
+    width: 75%;
+  }
+
+  .buscarHabito input {
+    width: 50%;
+  }
+
+  .dialogFormCreate {
+    width: 88%;
+  }
+
+  .dialogFormEdit {
+    width: 90%;
+    margin-top: 5px;
+  }
+
+  .btnBusquedaHabito {
+    width: 25% !important;
+  }
 }

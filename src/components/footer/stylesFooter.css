@@ -56,3 +56,9 @@ footer {
   margin: auto;
   background-color: #379e94;
 }
+
+@media (max-width: 640px) {
+  .formsimple {
+    width: 95%;
+  }
+}

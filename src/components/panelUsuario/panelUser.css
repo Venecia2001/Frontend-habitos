@@ -268,3 +268,9 @@ input[type="checkbox"]:checked::before {
 .btnDefinirEstado button:active {
   transform: scale(0.97);
 }
+
+@media (max-width: 768px) {
+  .TituloDescartableEnResponsive {
+    display: none;
+  }
+}

@@ -87,24 +87,14 @@
   font-weight: 600;
 }
 
-/* Contenedor del Mapa de calor */
-/* .contenedor-mapa-calor {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  background-color: #f8f9fa;
-  padding: 15px;
-  border-radius: 8px;
-  justify-content: center;
-} */
-
 .contenedor-mapa-calor {
   display: flex;
+  flex-direction: row !important;
   justify-content: center;
 
   /* Forzamos a que la leyenda y el grid se alineen perfectamente al centro */
   align-items: center;
-
+  margin: auto;
   background-color: #f8f9fa;
   padding: 15px;
   border-radius: 8px;
@@ -190,4 +180,39 @@
 
   /* 4. Resetea el alto de línea para que la letra no ocupe más espacio del debido */
   line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .contedorTextAndGraficas {
+    width: 95%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #dce8f7;
+  }
+
+  .infoEstadisticas {
+    width: 95%;
+    margin-right: 5px;
+    padding: 12px;
+  }
+
+  .infoEstadisticas h2 {
+    font-size: 2rem;
+    line-height: normal;
+    margin-top: 25px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: rgb(20, 180, 220);
+  }
+
+  .textoIntrocutorioDelSeguimiento {
+    margin-top: 40px;
+    font-size: 1.4rem;
+    color: #303030;
+  }
+
+  .estadisticasHabitosRegulares {
+    width: 100%;
+  }
 }

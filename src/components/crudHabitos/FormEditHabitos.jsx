@@ -6,6 +6,7 @@ function FormEditHabitos({
   habitoSeleccionado,
   resetear,
   setdialogEdit,
+  setBtnInteractivoExtra,
 }) {
   const idHabitoSelect = habitoSeleccionado.id;
 
@@ -82,6 +83,8 @@ function FormEditHabitos({
   //   };
 
   const enviarDatosActualizados = async (data) => {
+    console.log("estos son los datos actualizados", data);
+
     try {
       const peticionForm = await fetch(
         `http://localhost:1234/habitos/${idHabitoSelect}`,
@@ -94,25 +97,23 @@ function FormEditHabitos({
         },
       );
 
-      // 1. Validamos PRIMERO si la petición HTTP falló
+      // Si la respuesta HTTP no fue exitosa (status 200-299)
       if (!peticionForm.ok) {
-        // Si el servidor responde con HTML de error, lo leemos como texto para no romper el código
         const textoError = await peticionForm.text();
-        console.error(
-          "El servidor rechazó la solicitud con estatus:",
-          peticionForm.status,
-        );
-        console.error("Respuesta del servidor:", textoError); // Aquí verás el error de tu backend
-        return;
+        console.error("2. Error HTTP del backend:", peticionForm.status);
+        console.error("Detalle del error devuelto por la API:", textoError);
+        return; // Se detiene aquí si la API dio error
       }
 
-      // 2. Si todo salió bien, ahora sí convertimos con seguridad a JSON
+      // Leemos la respuesta
       const result = await peticionForm.json();
-      console.log("Hábito actualizado con éxito:", result);
-      resetear((prev) => !prev);
+      console.log("3. Respuesta exitosa del backend:", result);
+
+      // Cambiamos los estados
+      console.log("4. Cerrando dialog y reseteando lista...");
       setdialogEdit(false);
+      resetear((prev) => !prev);
     } catch (error) {
-      // Captura fallas de red (ej: si el servidor de localhost:1234 está apagado)
       console.error("Error de red o conexión:", error);
     }
   };
@@ -121,6 +122,11 @@ function FormEditHabitos({
 
   return (
     <div className="divDialogEdit">
+      {/* <button
+        onClick={() => setBtnInteractivoExtra("esto viene de el compt hijo")}
+      >
+        Interactuar
+      </button> */}
       <form action="" onSubmit={handleSubmitEditar(enviarDatosActualizados)}>
         <h2>Formulario de Edicion</h2>
         <div className="cajaLabelInputForm">

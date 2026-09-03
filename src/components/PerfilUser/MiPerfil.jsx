@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import "./perfil.css";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { perfilSchema } from "./validarForm.js";
@@ -8,9 +8,23 @@ import { CambiarPassword } from "./CambiarPassword.jsx";
 function MiPerfil({ user, setUser, recargarDatosUser }) {
   const [isEditing, setIsEditing] = useState(false);
   const [isEditPassword, setEditPassword] = useState(false);
+  const [interruptorDialog, setInterruptorDialog] = useState(false);
 
+  const dialogPassword = useRef(null);
   const userId = user.id; // o user._id según tu estado
   console.log("este es el Id", userId);
+
+  useEffect(() => {
+    const dialog = dialogPassword.current;
+    if (!dialog) return;
+
+    if (interruptorDialog) {
+      if (!dialog.open) dialog.showModal();
+      dialog.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      if (dialog.open) dialog.close();
+    }
+  }, [interruptorDialog]);
 
   const {
     register,
@@ -58,11 +72,11 @@ function MiPerfil({ user, setUser, recargarDatosUser }) {
 
   const openModalPassword = () => {
     console.log("listo para editar tu contraseña chaval");
-    setEditPassword(true);
+    setInterruptorDialog(true);
   };
 
   const CloseDialogPassword = () => {
-    setEditPassword(false);
+    setInterruptorDialog(false);
   };
 
   const handleCancel = () => {
@@ -71,7 +85,7 @@ function MiPerfil({ user, setUser, recargarDatosUser }) {
   };
   return (
     <div className="espacioParaPerfil">
-      <dialog className="diaologPassword" open={isEditPassword}>
+      <dialog className="diaologPassword" ref={dialogPassword}>
         <div className="tituloAndButtonPassword">
           <h2>Editar el password</h2>
           <button

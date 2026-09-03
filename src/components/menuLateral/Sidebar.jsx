@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./sidebar.css";
 import logo from "../../imagenes/habitoLogo.png";
@@ -6,7 +6,13 @@ import logo from "../../imagenes/habitoLogo.png";
 function Sidebar({ user, setUser }) {
   const navigate = useNavigate();
 
-  // Función de logout que ya maneja tu petición POST
+  // 1. Declarar los hooks AL INICIO del componente (nivel superior)
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleSidebar = () => setIsOpen(!isOpen);
+  const closeSidebar = () => setIsOpen(false);
+
+  // 2. Función de logout limpia
   const handleLogout = async () => {
     try {
       const respuesta = await fetch("http://localhost:1234/usuarios/logout", {
@@ -25,56 +31,89 @@ function Sidebar({ user, setUser }) {
   if (!user) return null;
 
   return (
-    <aside className="sidebar-container">
-      {/* Sección Superior: Logo o Nombre de la App */}
-      <div className="sidebar-logo">
-        <h2>Hábitos App</h2>
-        <img src={logo} alt="imagenLogo" width={120} height={90} />
-        <span className="user-badge">{user.rol.toUpperCase()}</span>
-      </div>
+    <>
+      {/* Botón flotante fuera del menú para que siempre sea visible en móvil */}
+      <button className="btn-menu-mobile" onClick={toggleSidebar}>
+        ☰
+      </button>
 
-      {/* Sección Media: Enlaces dinámicos según el Rol */}
-      <nav className="sidebar-menu">
-        {user.rol === "admin" ? (
-          /* ================= ENLACES DEL ADMINISTRADOR ================= */
-          <>
-            <Link to="/admin/EstadisticasApp" className="menu-item">
-              📊 Dashboard General
-            </Link>
-            <Link to="/admin/dashboard" className="menu-item">
-              👥 Gestión de Usuarios
-            </Link>
-            <Link to="/admin/perfilAdmin" className="menu-item">
-              ⚙️ Mi Perfil
-            </Link>
-          </>
-        ) : (
-          /* ================= ENLACES DEL USUARIO COMÚN ================= */
-          <>
-            <Link to="/protected" className="menu-item">
-              🏠 Mi Inicio
-            </Link>
-            <Link to="/mis-habitos" className="menu-item">
-              📅 Mis Hábitos
-            </Link>
-            <Link to="/perfil" className="menu-item">
-              ⚙️ Mi Perfil
-            </Link>
-          </>
-        )}
-      </nav>
+      {/* Backdrop/Overlay para cerrar al hacer clic afuera */}
+      <div
+        className={`sidebar-overlay ${isOpen ? "active" : ""}`}
+        onClick={closeSidebar}
+      />
 
-      {/* Sección Inferior: Información del usuario conectado y Logout */}
-      <div className="sidebar-footer">
-        <div className="user-info">
-          <p className="user-name">👋 {user.name}</p>
-          <p className="user-email">{user.email}</p>
+      {/* Contenedor principal de la Sidebar */}
+      <aside className={`sidebar-container ${isOpen ? "open" : ""}`}>
+        <div className="sidebar-logo">
+          <h2>Hábitos App</h2>
+          <button className="btn-close-mobile" onClick={closeSidebar}>
+            <span class="material-symbols-outlined">arrow_back_ios</span>
+          </button>
+          <img src={logo} alt="imagenLogo" width={120} height={90} />
+          <span className="user-badge">{user.rol.toUpperCase()}</span>
         </div>
-        <button onClick={handleLogout} className="btn-logout-sidebar">
-          Cerrar Sesión
-        </button>
-      </div>
-    </aside>
+
+        {/* Enlaces con evento onClick={closeSidebar} para cerrar el menú en móvil tras hacer clic */}
+        <nav className="sidebar-menu">
+          {user.rol === "admin" ? (
+            <>
+              <Link
+                to="/admin/EstadisticasApp"
+                className="menu-item"
+                onClick={closeSidebar}
+              >
+                📊 Dashboard General
+              </Link>
+              <Link
+                to="/admin/dashboard"
+                className="menu-item"
+                onClick={closeSidebar}
+              >
+                👥 Gestión de Usuarios
+              </Link>
+              <Link
+                to="/admin/perfilAdmin"
+                className="menu-item"
+                onClick={closeSidebar}
+              >
+                ⚙️ Mi Perfil
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/protected"
+                className="menu-item"
+                onClick={closeSidebar}
+              >
+                🏠 Mi Inicio
+              </Link>
+              <Link
+                to="/mis-habitos"
+                className="menu-item"
+                onClick={closeSidebar}
+              >
+                📅 Mis Hábitos
+              </Link>
+              <Link to="/perfil" className="menu-item" onClick={closeSidebar}>
+                ⚙️ Mi Perfil
+              </Link>
+            </>
+          )}
+        </nav>
+
+        <div className="sidebar-footer">
+          <div className="user-info">
+            <p className="user-name">👋 {user.name}</p>
+            <p className="user-email">{user.email}</p>
+          </div>
+          <button onClick={handleLogout} className="btn-logout-sidebar">
+            Cerrar Sesión
+          </button>
+        </div>
+      </aside>
+    </>
   );
 }
 
