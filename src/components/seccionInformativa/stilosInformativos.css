@@ -121,7 +121,18 @@
 /* ---------------------------------------Pruevas con Piezas -------------------------------------------------------- */
 
 .contenedorGeneralInfo {
-  background-color: #dae7ff;
+  background-color: #f8fafc;
+  background-image: 
+    /* Puntos oscuros finos */
+    radial-gradient(rgba(71, 85, 105, 0.3) 1px, transparent 1px),
+    /* Rejilla de papel milimetrado */
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+
+  background-size:
+    24px 24px,
+    48px 48px,
+    48px 48px;
   min-height: 70vh;
   display: flex;
   flex-direction: column;
@@ -136,9 +147,9 @@
 }
 
 .contenedorGeneralInfo h2 {
-  color: #6495ed;
+  color: #0b1329;
   margin-bottom: 40px;
-  font-size: 2.3rem;
+  font-size: 2.5rem;
   text-align: center;
 }
 
@@ -254,6 +265,11 @@
   filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.3));
 }
 
+.TituloSeccion2 {
+  font-size: 3rem !important;
+  line-height: 1;
+}
+
 /* --- CENTRO BLANCO INTERNO --- */
 .centro-blanco {
   background-color: #ffffff; /* Fondo blanco interno */
@@ -269,11 +285,11 @@
 
 @media (max-width: 640px) {
   .contenedorGeneralInfo h2 {
-    color: #6495ed;
-    margin-bottom: 40px;
-    font-size: 2rem;
+    color: #00328c;
+    font-size: 1.8rem;
     line-height: normal;
     text-align: center;
+    margin: 25px 25px;
   }
 
   .pieza-puzzle {
@@ -304,5 +320,11 @@
     font-size: 16px;
     font-weight: bold;
     color: #262626;
+  }
+
+  .TituloSeccion2 {
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 20px;
   }
 }

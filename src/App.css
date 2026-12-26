@@ -20,7 +20,32 @@
   display: flex;
   min-height: 100vh;
   width: 100%;
-  background-color: #f4f6f9;
+  background-color: #ffffff;
+  background-image: /* 1. Luz suave en la esquina superior izquierda */
+    radial-gradient(circle at 12% 18%, rgb(22 160 255 / 22%) 0%, #00000000 40%),
+    /* 2. Luz suave en la esquina inferior derecha */
+    radial-gradient(
+        circle at 88% 85%,
+        rgba(14, 165, 233, 0.2) 0%,
+        #7b313100 45%
+      ),
+    /* 3. Puntos de la cuadrícula */
+    radial-gradient(rgb(127 127 127 / 31%) 1.2px, #75161600 1.2px),
+    /* 4. Líneas verticales y horizontales */
+    linear-gradient(to right, rgba(218, 197, 197, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(131 131 131 / 9%) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    32px 32px,
+    32px 32px,
+    32px 32px;
+  background-position:
+    0 0,
+    0 0,
+    -1px -1px,
+    -1px -1px,
+    -1px -1px;
 }
 
 .contenido-principal-pantallas {

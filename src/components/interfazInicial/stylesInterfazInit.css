@@ -27,7 +27,18 @@
   align-items: center;
   justify-content: center;
   padding: 50px;
-  background-color: cornflowerblue;
+  background-color: #0b1329;
+  background-image: 
+    /* Cuadrícula de puntos (Dot Grid) */
+    radial-gradient(rgba(56, 189, 248, 0.25) 1px, transparent 1px),
+    /* Guías secundarias sutiles */
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+
+  background-size:
+    24px 24px,
+    /* Tamaño del patrón de puntos */ 48px 48px,
+    /* Tamaño de la rejilla vertical */ 48px 48px; /* Tamaño de la rejilla horizontal */
   /* El secreto: recortamos la parte derecha para crear el ángulo */
   clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%);
   z-index: 1; /* Asegura que esta sección esté por encima */
@@ -37,18 +48,24 @@
   width: 70%;
 }
 
+.DivMensaje h1 {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
 .DivMensaje p {
   font-size: 1.2rem;
-  color: antiquewhite;
+  color: rgb(246, 246, 246);
 }
 
 .BtnRegistro {
   width: 240px;
   height: 50px;
-  background-color: rgb(105, 185, 105);
+  background-color: rgb(46, 132, 109);
   border-radius: 8px;
   border: none;
   font-size: 1.2rem;
+  margin-top: 30px;
 }
 
 .BtnRegistro a {
@@ -57,7 +74,7 @@
 }
 
 .BtnRegistro:hover {
-  background-color: rgb(78, 202, 78);
+  background-color: rgb(63, 176, 146);
 }
 
 @media (max-width: 640px) {
@@ -101,5 +118,16 @@
 
   .DivMensaje {
     width: 70%;
+  }
+
+  .DivMensaje h1 {
+    font-size: 60px;
+    color: rgb(246, 246, 246);
+    line-height: 1.1;
+  }
+
+  .DivMensaje p {
+    font-size: 1.3rem;
+    color: rgb(246, 246, 246);
   }
 }

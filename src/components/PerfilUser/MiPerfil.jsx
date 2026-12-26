@@ -1,18 +1,81 @@
 import React, { useState, useRef, useEffect } from "react";
 import "./perfil.css";
+import { useMemo } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { perfilSchema } from "./validarForm.js";
 import { useForm } from "react-hook-form";
 import { CambiarPassword } from "./CambiarPassword.jsx";
 
+import { obtenerResumenGeneralHabitosCliente } from "../utilidades/calculoRachaHistorica.js";
+
 function MiPerfil({ user, setUser, recargarDatosUser }) {
   const [isEditing, setIsEditing] = useState(false);
   const [isEditPassword, setEditPassword] = useState(false);
   const [interruptorDialog, setInterruptorDialog] = useState(false);
+  const [habitosParaCalculoRacha, setHabitoParaCalculoRacha] = useState([]);
+  const [habitosNormalizados, setHabitosNormalizados] = useState([]);
+
+  const resumen = useMemo(
+    () => obtenerResumenGeneralHabitosCliente(habitosNormalizados),
+    [habitosNormalizados],
+  );
+
+  console.log("estas son las rachas", resumen);
 
   const dialogPassword = useRef(null);
   const userId = user.id; // o user._id según tu estado
-  console.log("este es el Id", userId);
+
+  useEffect(() => {
+    const obtnerDatosRachaHistorica = async () => {
+      const peticionServidor = await fetch(
+        `http://localhost:1234/habitos/habitosHistoricos/${userId}`,
+      );
+
+      const respuesta = await peticionServidor.json();
+      setHabitoParaCalculoRacha(respuesta);
+      console.log("esto llega de poder calcular las rachas", respuesta);
+    };
+
+    obtnerDatosRachaHistorica();
+  }, []);
+
+  function normalizarHabitosParaRachas(habitosParaCalculoRacha) {
+    const lista = Array.isArray(habitosParaCalculoRacha)
+      ? habitosParaCalculoRacha
+      : habitosParaCalculoRacha
+        ? [habitosParaCalculoRacha]
+        : [];
+
+    const normalizados = lista.map((h) => {
+      const fechasCompletadas = Array.isArray(h.fechasCompletadas)
+        ? h.fechasCompletadas
+        : typeof h.fechas_csv === "string" && h.fechas_csv.length > 0
+          ? h.fechas_csv
+              .split(",")
+              .map((f) => f.trim())
+              .filter(Boolean)
+          : [];
+
+      return {
+        id: h.id,
+        nombre: h.title || h.nombre || "Hábito sin nombre",
+        diasSemana: h.dias_semana ?? "",
+        fechaInicio: h.fecha_inicio,
+        fechasCompletadas,
+        totalCompletados:
+          Number(h.total_completados ?? fechasCompletadas.length) || 0,
+      };
+    });
+
+    setHabitosNormalizados(normalizados);
+    return normalizados;
+  }
+
+  useEffect(() => {
+    normalizarHabitosParaRachas(habitosParaCalculoRacha);
+  }, [habitosParaCalculoRacha]);
+
+  console.log("esto son los habitos normalizados qlq", habitosNormalizados);
 
   useEffect(() => {
     const dialog = dialogPassword.current;
@@ -87,7 +150,6 @@ function MiPerfil({ user, setUser, recargarDatosUser }) {
     <div className="espacioParaPerfil">
       <dialog className="diaologPassword" ref={dialogPassword}>
         <div className="tituloAndButtonPassword">
-          <h2>Editar el password</h2>
           <button
             className="btnCloseDialogPassword"
             onClick={CloseDialogPassword}
@@ -98,9 +160,72 @@ function MiPerfil({ user, setUser, recargarDatosUser }) {
 
         <CambiarPassword userId={userId} />
       </dialog>
-      <div className="perfil-card">
-        <h2>Datos del Usuario</h2>
 
+      <div
+        className={`perfil-card ${
+          user.rol === "admin" ? "perfil-card--admin" : ""
+        }`}
+      >
+        {user.rol === "user" ? (
+          <div className="DatosNoOpiniones">
+            <h2>Datos</h2>
+
+            <div className="divHabitosYMayorRacha">
+              <div>
+                <h3>Hábitos</h3>
+                <span className="datoValor">
+                  {resumen?.habitoMayorRacha?.nombre && (
+                    <span>{resumen.habitoMayorRacha.nombre}</span>
+                  )}
+                </span>{" "}
+              </div>
+              <div>
+                <h3>Racha mas Larga (Dias)</h3>
+                <span className="datoValor">
+                  {/* {resumen.habitoMayorRacha.rachaHistorica} */}
+                  {resumen?.habitoMayorRacha?.rachaHistorica && (
+                    <span>{resumen.habitoMayorRacha.rachaHistorica}</span>
+                  )}
+                </span>{" "}
+                {/* Ejemplo de dato */}
+              </div>
+            </div>
+
+            <div className="habitosConMayorPorcentaje">
+              <div className="tipoPorcentajeAndNombre">
+                <h3>Hábito con más constancia</h3>
+                {<span>{resumen?.mayorConstancia?.nombre}</span>}
+              </div>
+              <span className="datoPorcentaje">
+                {/* {resumen.mayorConstancia.porcentaje}% */}
+                {resumen?.mayorConstancia?.porcentaje && (
+                  <>
+                    <span>{resumen.mayorConstancia.porcentaje}%</span>
+                  </>
+                )}
+              </span>{" "}
+              {/* Ejemplo de dato */}
+            </div>
+
+            <div className="habitoConMenorPorcentaje">
+              <div className="tipoPorcentajeAndNombre">
+                <h3>Hábito con menos constancia</h3>
+                <span>{resumen?.menorConstancia?.nombre}</span>
+              </div>
+              <span className="datoPorcentaje">
+                {/* {resumen.menorConstancia.porcentaje}% */}
+                {resumen?.menorConstancia?.porcentaje && (
+                  <>
+                    <span>{resumen.menorConstancia.porcentaje}%</span>
+                  </>
+                )}
+              </span>{" "}
+              {/* Ejemplo de dato */}
+            </div>
+          </div>
+        ) : (
+          <div></div>
+        )}
         {isEditing ? (
           <form onSubmit={handleSubmit(onSubmit)} className="perfil-form">
             <div className="form-group">
@@ -137,31 +262,47 @@ function MiPerfil({ user, setUser, recargarDatosUser }) {
             </div>
           </form>
         ) : (
-          <div className="perfil-info">
-            <p>
-              <strong>Nombre:</strong> {user?.name}
-            </p>
-            <p>
-              <strong>Email:</strong> {user?.email}
-            </p>
-            <p>
-              <strong>Contraseña:</strong> ••••••••
-            </p>
-            <p>
-              <strong>Rol:</strong>{" "}
-              <span className="badge-rol">{user?.rol}</span>
-            </p>
+          <div
+            className={`cuadroPerfilActividad ${
+              user.rol === "admin" ? "cuadroPerfilActividadAdmin" : ""
+            }`}
+          >
+            <div className="perfil-info">
+              <h2>Datos del Usuario</h2>
+              <p>
+                <strong>Nombre:</strong> {user?.name}
+              </p>
+              <p>
+                <strong>Email:</strong> {user?.email}
+              </p>
+              <p>
+                <strong>Contraseña:</strong> ••••••••
+              </p>
+              <p>
+                <strong>Rol:</strong>{" "}
+                <span className="badge-rol">{user?.rol}</span>
+              </p>
 
-            <div className="perfil-acciones">
-              <button onClick={() => setIsEditing(true)} className="btn-editar">
-                Editar Datos
-              </button>
-              <button
-                onClick={() => openModalPassword()}
-                className="btn-editar"
-              >
-                Cambiar Contraseña
-              </button>
+              <div className="perfil-acciones">
+                <button
+                  onClick={() => setIsEditing(true)}
+                  className="btn-editar"
+                >
+                  Editar Datos
+                </button>
+                <button
+                  onClick={() => openModalPassword()}
+                  className="btn-editar"
+                >
+                  Cambiar Contraseña
+                </button>
+              </div>
+            </div>
+            <div className="actividadEnLaApp">
+              <h4>
+                "No subes al nivel de tus metas; caes al nivel de tus sistemas."
+              </h4>
+              <p> -James Clear</p>
             </div>
           </div>
         )}

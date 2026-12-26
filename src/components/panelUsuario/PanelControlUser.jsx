@@ -95,7 +95,7 @@ function PanelControlUser({ user }) {
   return (
     <div className="contedorPrincipalPanel">
       <div className="CabezeraDatosUsuario">
-        <h1>Tus Habitos del Dia</h1>
+        <h1 className="TituloPrincipalPanelUser">Tus Habitos del Dia</h1>
         <h2>¡Hola, {user.name}! 👋</h2>
       </div>
       <div className="PanelInformativoDeHabitos">

@@ -1,6 +1,6 @@
 .espacioParaEstadisticas {
   width: 100%;
-  min-height: 785px;
+  min-height: 98vh;
   padding-bottom: 25px;
   margin: auto;
   background-color: rgb(202, 225, 225);
@@ -244,9 +244,9 @@
 
 /* -------------------------------------MapaGrafica ------------------------------------------------------- */
 
-.contenedor-mapa-calor {
+.contenedor-mapa-calor-estadisticas {
   display: flex;
-  flex-direction: column !important;
+  flex-direction: column;
   justify-content: flex-start;
 
   /* Forzamos a que la leyenda y el grid se alineen perfectamente al centro */
@@ -349,7 +349,7 @@
   z-index: 20;
 }
 
-.contenedor-mapa-calor {
+.contenedor-mapa-calor-estadisticas {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -469,7 +469,7 @@
   }
 
   /* 2. Contenedor interno que lleva el scroll de la gráfica */
-  .contenedor-mapa-calor {
+  .contenedor-mapa-calor-estadisticas {
     width: 100%;
     max-width: 100%;
     overflow-x: auto; /* Activa el scroll interno si el gráfico no cabe */

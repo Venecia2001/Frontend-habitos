@@ -4,13 +4,14 @@ import proyeccionHabito from "../../imagenes/itemImg-removebg-preview.png";
 import listCheckbox from "../../imagenes/ejeplos-removebg-preview.png";
 import bookandhammer from "../../imagenes/basesLegales-removebg-preview.png";
 import iconons from "../../imagenes/Scre-removebg-preview.png";
+import flexibilidadImg from "../../imagenes/imagenFlexibilidad.png";
 
 function TarjetasSugerencias() {
   return (
     <div className="seccionProsDeLaPagina">
       <div className="divContenedorTarjetas">
         <h2 className="tituloCentradoColumn1">
-          Recomendaciones para Iniciar un Nuevo Habito
+          Herramientas pensadas para tu constancia
         </h2>
 
         <div className="tarjetaDePros fila2Columna1">
@@ -51,7 +52,7 @@ function TarjetasSugerencias() {
 
         <div className="tarjetaDePros fila3Columna2">
           <div className="imgDeRecomendacion">
-            <img src={bookandhammer} alt="esto es una imagen" width={80} />
+            <img src={flexibilidadImg} alt="esto es una imagen" width={120} />
           </div>
           <div className="textDeResolucion">
             <h2>Flexibilidad Total</h2>

@@ -12,7 +12,7 @@ function Footer() {
   return (
     <footer>
       <div className="formsimple">
-        <form action="" onSubmit={handleSubmit(enviar)}>
+        {/* <form action="" onSubmit={handleSubmit(enviar)}>
           <h3>Registrate Ahora!</h3>
           <div className="IconoInput">
             <span class="material-symbols-outlined">mail</span>
@@ -28,10 +28,12 @@ function Footer() {
           </div>
 
           <input type="submit" className="btnEnviar" />
-        </form>
+        </form> */}
       </div>
       <div>
-        <p>la peleas no se ganan.... las peleas se dan</p>
+        <p>© 2026 Habitum</p>
+        <p>Las peleas no se ganan... las peleas se dan</p>
+        <p>Desarrollado por Jhoan Artigas</p>
       </div>
     </footer>
   );

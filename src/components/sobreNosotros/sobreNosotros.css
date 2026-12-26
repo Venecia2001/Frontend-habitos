@@ -1,6 +1,25 @@
+.contenedorPrimarioNosotros {
+  width: 100%;
+  background-color: #0b1329;
+  background-image:
+    radial-gradient(rgba(56, 189, 248, 0.25) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+
+  background-size:
+    24px 24px,
+    48px 48px,
+    48px 48px;
+
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  box-sizing: border-box;
+}
+
 .contenedorPrincipalNosotros {
   width: 100%;
   max-width: 1100px;
+  background-color: #0b132960;
   margin: 0 auto;
   padding: 3rem 1.5rem;
   box-sizing: border-box;

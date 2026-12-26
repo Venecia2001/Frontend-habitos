@@ -8,7 +8,6 @@ function CrudHbts({ user }) {
   const [habitosList, setHabitosList] = useState([]);
   const [habitoSeleccionadoEdit, setHabitoSeleccionadoEdit] = useState([]);
   const [dialogEditar, setDialogEdit] = useState(false);
-  const [btnInteractivoExtra, setBtnInteractivoExtra] = useState("");
 
   const [changeHabitos, setChangeHabitos] = useState(false);
   const [inputSearch, setInputSearch] = useState("");
@@ -16,7 +15,22 @@ function CrudHbts({ user }) {
 
   const dialogRef = useRef(null);
   const dialogRefEdit = useRef(null);
-  console.log("el valor del dialogEdit ahora es", dialogEditar);
+
+  const [paginaActual, setPaginaActual] = useState(1);
+  const habitosPorPagina = 8;
+
+  console.log("los habitos ya fueron servidos ", habitosList);
+
+  const totalPaginas = Math.max(
+    1,
+    Math.ceil(habitosList.length / habitosPorPagina),
+  );
+  const paginaSegura = Math.min(paginaActual, totalPaginas);
+  const indiceInicio = (paginaSegura - 1) * habitosPorPagina;
+  const habitosVisibles = habitosList.slice(
+    indiceInicio,
+    indiceInicio + habitosPorPagina,
+  );
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -29,8 +43,6 @@ function CrudHbts({ user }) {
       if (dialog.open) dialog.close();
     }
   }, [btnDialogCreateHabito]);
-
-  console.log("esto viene del componente hijo", btnInteractivoExtra);
 
   useEffect(() => {
     const dialogEdit = dialogRefEdit.current;
@@ -390,8 +402,8 @@ function CrudHbts({ user }) {
               </tr>
             </thead>
             <tbody>
-              {habitosList &&
-                habitosList?.map((habito) => (
+              {habitosVisibles &&
+                habitosVisibles?.map((habito) => (
                   <tr key={habito.id}>
                     <td className="resaltadoCuandoEsResponsive">
                       {habito.title}
@@ -455,6 +467,34 @@ function CrudHbts({ user }) {
               </tr>
             </tfoot>
           </table>
+
+          {/* Controles de paginación */}
+          {habitosVisibles.length > 0 && (
+            <div className="paginacionHabitos">
+              <button
+                type="button"
+                disabled={paginaSegura === 1}
+                onClick={() => setPaginaActual((prev) => Math.max(1, prev - 1))}
+              >
+                Anterior
+              </button>
+
+              <span>
+                Página {paginaSegura} de {totalPaginas} ({habitosList.length}{" "}
+                habitos)
+              </span>
+
+              <button
+                type="button"
+                disabled={paginaSegura === totalPaginas}
+                onClick={() =>
+                  setPaginaActual((prev) => Math.min(totalPaginas, prev + 1))
+                }
+              >
+                Siguiente
+              </button>
+            </div>
+          )}
         </div>
         <dialog className="dialogFormEdit" ref={dialogRefEdit}>
           <button className="btnClose" onClick={handleClose}>
@@ -465,7 +505,6 @@ function CrudHbts({ user }) {
             habitoSeleccionado={habitoSeleccionadoEdit}
             resetear={setChangeHabitos}
             setdialogEdit={setDialogEdit}
-            setBtnInteractivoExtra={setBtnInteractivoExtra}
           />
         </dialog>
       </div>

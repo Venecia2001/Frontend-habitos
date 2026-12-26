@@ -58,7 +58,7 @@ function Header({ user }) {
           </li>
           {user ? null : (
             <li>
-              <Link to="/login">Inicio Sesion</Link>
+              <Link to="/login">Inicio Sesión</Link>
             </li>
           )}
 

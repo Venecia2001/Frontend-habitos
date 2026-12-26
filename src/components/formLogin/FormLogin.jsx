@@ -66,7 +66,8 @@ function FormLogin({ setUser }) {
   return (
     <div className="login-container">
       <div className="login-card">
-        <h2>Iniciar Sesión</h2>
+        <h2 className="tituloPrincipalFromInicoSesion">Iniciar Sesión</h2>
+        <h3>¡La constancia hace la diferencia!</h3>
 
         {errorServidor && (
           <p className="error-msg global-error">{errorServidor}</p>
@@ -77,7 +78,11 @@ function FormLogin({ setUser }) {
         <form onSubmit={handleSubmit(onSubmit)}>
           {/* Grupo de Email */}
           <div className="form-group">
-            <label htmlFor="email">Correo Electrónico</label>
+            <div className="indetificacionImput">
+              <span className="material-symbols-outlined icono">person</span>
+              <label htmlFor="email">Correo Electrónico</label>
+            </div>
+
             <input
               type="email"
               id="email"
@@ -99,7 +104,11 @@ function FormLogin({ setUser }) {
 
           {/* Grupo de Contraseña */}
           <div className="form-group">
-            <label htmlFor="password">Contraseña</label>
+            <div className="indetificacionImput">
+              <span className="material-symbols-outlined icono">lock</span>
+              <label htmlFor="password">Contraseña</label>
+            </div>
+
             <input
               type="password"
               id="password"

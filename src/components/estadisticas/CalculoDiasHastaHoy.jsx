@@ -4,27 +4,27 @@ import { useEffect, useState } from "react";
 export function useCalculoDias(fechaInicialFiltro) {
   const [diferenciaDiasFechaInicial, setDiferenciaDiasFechaInicial] =
     useState(null);
-  // 2. Uso de al menos un Hook nativo de React
+
   useEffect(() => {
-    // 1. Condición de guardia: Si no hay fecha seleccionada, detenemos la ejecución
     if (!fechaInicialFiltro) return;
 
-    // 2. Declaramos la fecha actual directamente en la función
+    // 1. Crear la fecha de hoy y normalizarla a medianoche (00:00:00)
     const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
 
-    // 3. Hacemos el split directamente sobre el estado que estamos vigilando
+    // 2. Obtener la fecha de inicio y normalizarla a medianoche
     const [yearA, monthA, dayA] = fechaInicialFiltro.split("-").map(Number);
     const inicio = new Date(yearA, monthA - 1, dayA);
+    inicio.setHours(0, 0, 0, 0);
 
-    // 4. Cálculos matemáticos
+    // 3. Calcular la diferencia y sumar 1 para incluir el día actual
     const diferenciaMs = hoy.getTime() - inicio.getTime();
-    const diasDiferencia = Math.round(diferenciaMs / (1000 * 60 * 60 * 24));
+    const diasDiferencia = Math.round(diferenciaMs / (1000 * 60 * 60 * 24)) + 1;
 
-    console.log("Días transcurridos:", diasDiferencia);
+    console.log("Días totales incluyendo hoy:", diasDiferencia);
 
     setDiferenciaDiasFechaInicial(diasDiferencia);
   }, [fechaInicialFiltro]);
 
-  // 3. Retorno de variables o funciones
   return { diferenciaDiasFechaInicial };
 }

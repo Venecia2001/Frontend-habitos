@@ -6,7 +6,6 @@ function FormEditHabitos({
   habitoSeleccionado,
   resetear,
   setdialogEdit,
-  setBtnInteractivoExtra,
 }) {
   const idHabitoSelect = habitoSeleccionado.id;
 
@@ -83,8 +82,6 @@ function FormEditHabitos({
   //   };
 
   const enviarDatosActualizados = async (data) => {
-    console.log("estos son los datos actualizados", data);
-
     try {
       const peticionForm = await fetch(
         `http://localhost:1234/habitos/${idHabitoSelect}`,
@@ -122,13 +119,8 @@ function FormEditHabitos({
 
   return (
     <div className="divDialogEdit">
-      {/* <button
-        onClick={() => setBtnInteractivoExtra("esto viene de el compt hijo")}
-      >
-        Interactuar
-      </button> */}
       <form action="" onSubmit={handleSubmitEditar(enviarDatosActualizados)}>
-        <h2>Formulario de Edicion</h2>
+        <h2>Editar hábito</h2>
         <div className="cajaLabelInputForm">
           <input type="hidden" {...registerEditar("idUser")} />
           <label htmlFor="">Titulo</label>

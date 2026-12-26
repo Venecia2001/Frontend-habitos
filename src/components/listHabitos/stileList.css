@@ -1,20 +1,45 @@
 .listHabitosMuestra {
   width: 100%;
   min-height: 70vh;
-  background-color: cornflowerblue;
-  color: rgb(255, 255, 255);
+  /* padding: 1rem 1rem; */
   display: flex;
   justify-content: center;
-  /* flex-direction: column; */
+  align-items: center;
+  background-color: #071120;
+  background-image: /* 1. Luz suave en la esquina superior izquierda */
+    radial-gradient(circle at 12% 18%, rgb(0 0 0 / 22%) 0%, transparent 40%),
+    /* 2. Luz suave en la esquina inferior derecha */
+    radial-gradient(
+        circle at 88% 85%,
+        rgba(14, 165, 233, 0.2) 0%,
+        transparent 45%
+      ),
+    /* 3. Puntos de la cuadrícula */
+    radial-gradient(rgba(97, 206, 255, 0.31) 1.2px, transparent 1.2px),
+    /* 4. Líneas verticales y horizontales */
+    linear-gradient(to right, rgba(218, 197, 197, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    32px 32px,
+    32px 32px,
+    32px 32px;
+  background-position:
+    0 0,
+    0 0,
+    -1px -1px,
+    -1px -1px,
+    -1px -1px;
 }
 
 .divListHabitosMuestra {
   width: 70%;
-  background-color: rgb(77 137 244);
+  /* background-color: rgba(24, 61, 131, 0.259); */
 }
 
 .itenHabitosRegistrados {
-  width: 80%;
+  width: 60%;
   min-height: 130px;
   background-color: aliceblue;
   color: grey;
@@ -51,7 +76,7 @@
 
 .checkHab {
   width: 20%;
-  background-color: rgba(52, 160, 172, 0.766);
+  background-color: rgb(48 116 122);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -123,6 +148,11 @@
   border: none;
 }
 
+.btnCheck:hover {
+  background-color: #28a745;
+  transition: background-color 0.3s ease;
+}
+
 .btnCancelado {
   margin: 5px;
   width: 40px;
@@ -132,6 +162,11 @@
   font-size: 1.5rem;
   border-radius: 7px;
   border: none;
+}
+
+.btnCancelado:hover {
+  background-color: #b52a1f;
+  transition: background-color 0.3s ease;
 }
 
 .cuadros-container {
@@ -175,6 +210,7 @@ dialog {
   max-width: 90%;
   width: 850px;
   height: 600px;
+  background: #1e293b75;
 }
 
 /* Opcional: Esto estiliza el fondo oscuro detrás del diálogo */
@@ -284,7 +320,7 @@ dialog::backdrop {
 
 .bleed-image-layout img.bleed-image-side {
   width: 100%;
-  height: 100%;
+  min-height: 80%;
   /* object-fit: cover; */
   object-position: center;
 }
@@ -310,12 +346,19 @@ dialog::backdrop {
   background-color: #cd2412;
 }
 
+.tituloHabitosPrueba {
+  font-size: 3.5rem;
+  color: rgb(249, 248, 248);
+  margin-bottom: 40px;
+  line-height: 1.1;
+}
+
 @media (max-width: 640px) {
   .divListHabitosMuestra {
     width: 95%;
   }
 
-  .tituloHabitosPrueva {
+  .tituloHabitosPrueba {
     font-size: 2rem;
     margin-bottom: 40px;
     color: aliceblue;
@@ -323,7 +366,6 @@ dialog::backdrop {
 
   .checkHab {
     width: 20%;
-    background-color: rgba(52, 160, 172, 0.766);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -417,5 +459,9 @@ dialog::backdrop {
     border-radius: 9px;
     margin: auto;
     position: relative;
+  }
+
+  .itenHabitosRegistrados {
+    width: 80%;
   }
 }

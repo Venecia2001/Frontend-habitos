@@ -1,16 +1,17 @@
 .contedorCrudHabitos {
   width: 100%;
   min-height: 97vh;
-  background-color: rgb(211, 226, 255);
+  background-color: rgba(211, 226, 255, 0);
   padding-top: 20px;
   padding-bottom: 20px;
 }
 
 .contedorCrudHabitos h2 {
+  font-size: 2.2rem;
   margin: 0;
   margin-top: 15px;
-  margin-bottom: 20px;
-
+  margin-bottom: 30px;
+  line-height: 1;
   color: rgb(52, 52, 52);
 }
 
@@ -58,7 +59,7 @@
   border-radius: 7px;
   color: white;
   font-weight: 600;
-  background: #29c59e;
+  background: #0d9488;
 }
 
 .btnBusquedaHabito {
@@ -79,7 +80,11 @@
 .formCrateHabito h2 {
   margin-top: 8px;
   margin-bottom: 8px;
-  color: rgb(54, 54, 54);
+  color: rgb(48, 48, 48);
+  margin-bottom: 20px;
+  margin-top: 10px;
+  font-size: 2.5rem;
+  line-height: 1;
 }
 
 .formCrateHabito form {
@@ -88,6 +93,7 @@
   margin: auto;
   flex-grow: 1;
   border-radius: 7px;
+  padding-top: 15px;
 }
 
 .cajaLabelInputForm {
@@ -336,6 +342,34 @@ select {
   text-decoration: none;
   color: #1f2020;
   font-size: 1.1rem;
+}
+
+.paginacionHabitos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.paginacionHabitos button {
+  background-color: #0d9488;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.paginacionHabitos button:disabled {
+  background-color: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
 }
 
 @media (max-width: 768px) {

@@ -1,18 +1,25 @@
 .espAdmin {
   width: 100%;
   min-height: 100vh;
-  background-color: rgb(214, 231, 249);
+
   padding-top: 25px;
 }
 
 .tituloGestionUsuarios {
   margin: 0;
-  margin-bottom: 25px;
+  margin-top: 20px;
+  margin-bottom: 45px;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #1b1b1b;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
 }
 
 .dialogEditRolAndEstatus {
-  background-color: rgb(30, 37, 79);
-  color: rgb(255, 255, 255);
+  background-color: rgb(232 245 255);
+
+  color: rgb(31, 31, 31);
   width: 90%;
   max-width: 500px;
   max-height: 300px;
@@ -41,7 +48,7 @@
 .tituloEditUserFromAdmin {
   margin-top: 15px;
   margin-bottom: 25px;
-  color: white;
+  color: rgb(52, 52, 52);
   font-size: 2rem;
 }
 
@@ -83,4 +90,32 @@
 
 .btnEnviarDatos:hover {
   background-color: rgb(9, 159, 89);
+}
+
+.paginacionUser {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.paginacionUser button {
+  background-color: #0d9488;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.paginacionUser button:disabled {
+  background-color: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
 }

@@ -38,10 +38,12 @@ function GraficasHabitos() {
     <div className="espacioGraficas">
       <div className="contedorTextAndGraficas">
         <div className="infoEstadisticas">
-          <h2>Seguimiento de tus Habitos</h2>
+          <h2>Seguimiento de tus hábitos</h2>
           <p className="textoIntrocutorioDelSeguimiento">
-            Siempre va ser mas significativo la regularidad que un esfuerzo
-            sobresaliente una vez en largos intervalos de tiempo ...
+            el uso de mapas de calor y estadísticas es fundamental porque
+            transforma el progreso abstracto en una evidencia gráfica innegable,
+            donde cada casilla marcada se convierte en un voto concreto a favor
+            de la identidad que estás construyendo.
           </p>
         </div>
         <div className="estadisticasHabitosRegulares">

@@ -24,11 +24,17 @@
     0 8px 10px -6px rgba(0, 0, 0, 0.1);
 }
 
-.login-card h2 {
+.login-card h3 {
   margin-bottom: 1.5rem;
-  color: #1f2937;
+  color: #172333df;
   text-align: center;
-  font-size: 1.8rem;
+  font-size: 1.2rem;
+}
+
+.tituloPrincipalFromInicoSesion {
+  font-size: 2.5rem !important;
+  margin-bottom: 0 !important;
+  color: rgb(94 151 254) !important;
 }
 
 /* Grupos del formulario */
@@ -48,9 +54,10 @@
 .form-group input {
   width: 100%;
   padding: 0.75rem;
-  border: 1px solid #d1d5db;
+  border: none !important;
+  border-bottom: 1px solid #414141 !important;
   color: #2c2c2c;
-  border-radius: 6px;
+  border-radius: 3px !important;
   font-size: 1rem;
   box-sizing: border-box;
   transition: all 0.2s ease-in-out;
@@ -103,4 +110,25 @@
   font-size: 0.85rem;
   text-align: center;
   margin-bottom: 1rem;
+}
+
+.indetificacionImput {
+  width: 80%;
+  height: 40px;
+
+  gap: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+.icono {
+  margin-bottom: 8px;
+}
+
+@media screen and (max-width: 700px) {
+  .login-card {
+    width: 85%;
+    padding: 1.5rem;
+  }
 }

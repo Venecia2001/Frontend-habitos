@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./stileList.css";
 import imgDialog from "../../imagenes/hareLoImposible.png";
+import { Link } from "react-router-dom";
 
 function ListShow() {
   const [historial, setHistorial] = useState([1, 1, null, 1, 0]);
@@ -64,7 +65,7 @@ function ListShow() {
   return (
     <div className="listHabitosMuestra">
       <div className="divListHabitosMuestra">
-        <h2 className="tituloHabitosPrueva">Habitos registrados</h2>
+        <h2 className="tituloHabitosPrueba">Habitos registrados</h2>
         <div className="itenHabitosRegistrados">
           <div className="informacionHabitoReg">
             <div className="TituloHabito">
@@ -166,12 +167,12 @@ function ListShow() {
               </div>
 
               <div className="button-group">
-                <a href="#" className="btn-primary">
+                <Link to="/registro" className="btn-primary">
                   Empezar Ahora
-                </a>
-                <a href="#" className="btn-secondary">
+                </Link>
+                <Link to="/nosotros" className="btn-secondary">
                   Saber Más
-                </a>
+                </Link>
               </div>
             </div>
             <div className="image-container">

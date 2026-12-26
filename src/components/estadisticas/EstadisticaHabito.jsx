@@ -104,12 +104,9 @@ function EstadisticaHabito({ user }) {
   // Si la fecha no es válida aún (datos cargando), usar 0 como fallback
   const codigoDiaFechaInicial = esFechaValida ? fechaObj.getDay() : 0;
 
-  // Ahora es 100% seguro hacer el fill
   const paddingInicial = Array(codigoDiaFechaInicial).fill(null);
 
   const dias = generarDiasMapa(fechaInicialFiltro, diferenciaDiasFechaInicial);
-
-  // console.log("esta el array", dias);
 
   const completadasSet = new Set(
     habitoPorcentaje?.fechas_completado
@@ -357,7 +354,7 @@ function EstadisticaHabito({ user }) {
             </div>
           </div>
 
-          <div className="contenedor-mapa-calor">
+          <div className="contenedor-mapa-calor-estadisticas">
             {/* Fila superior para Meses */}
             <div className="header-meses">
               <div className="espaciador-leyenda" />

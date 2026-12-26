@@ -1,7 +1,18 @@
 .seccionProsDeLaPagina {
   width: 100%;
   min-height: 75vh;
-  background-color: rgb(211, 211, 211);
+  background-color: #f8fafc;
+  background-image: 
+    /* Puntos oscuros finos */
+    radial-gradient(rgba(71, 85, 105, 0.3) 1px, transparent 1px),
+    /* Rejilla de papel milimetrado */
+    linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+
+  background-size:
+    24px 24px,
+    48px 48px,
+    48px 48px;
   display: flex;
   justify-content: center;
   align-items: stretch;
@@ -9,7 +20,7 @@
 
 .divContenedorTarjetas {
   width: 70%;
-  background-color: rgb(231, 231, 231);
+  background-color: rgba(231, 231, 231, 0.375);
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-template-rows: repeat(3, 1fr);
@@ -19,8 +30,10 @@
 }
 
 .tituloCentradoColumn1 {
-  font-size: 2.1rem;
-  color: #002261;
+  font-size: 3rem;
+  color: #0f2959;
+  margin-bottom: 20px;
+  line-height: 1.1;
 }
 
 .tarjetaDePros {
@@ -34,8 +47,8 @@
   align-items: center;
   margin-bottom: 12px;
   box-shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    0 10px 5px 2px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgb(0 0 0 / 62%);
 }
 
 .imgDeRecomendacion {
@@ -56,7 +69,8 @@
 }
 
 .textDeResolucion h2 {
-  color: #4d89f4;
+  color: #00409e;
+  font-size: 1.6rem;
 }
 
 .tituloCentradoColumn1 {
